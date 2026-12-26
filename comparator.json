@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Wave9CrownsChallenge.dflow_all_k_upper_sandwich",
+    "Wave9CrownsChallenge.dflow_beta3_cantor_plateau_exact",
+    "Wave9CrownsChallenge.dflow_beta3_D9_exact_and_allN",
+    "Wave9CrownsChallenge.dflow_beta4_plateau_and_D4_drop",
+    "Wave9CrownsChallenge.correlated_tribonacci_escapes_rectangular_B2_to_4",
+    "Wave9CrownsChallenge.all_power_baseB_widthW_locality_barrier",
+    "Wave9CrownsChallenge.geometric_grid_scale_transfer",
+    "Wave9CrownsChallenge.zhi_asymmetric_energy_and_popular_sum_crowns",
+    "Wave9CrownsChallenge.cholesky_psd_and_all_group_goodman_schur",
+    "Wave9CrownsChallenge.korsky_harmonic_transfer_and_exact_table",
+    "Wave9CrownsChallenge.rosa_mixed_vdw_equivalence_and_W3_W4",
+    "Wave9CrownsChallenge.rainbow_all_ks_and_erdos160_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_native_decide": true,
+  "forbid_sorry": true
+}

@@ -1,0 +1,26 @@
+schema_version: 1
+id: erdos-142-dflow-duals-spectral-escape-zhi-flag-psd-and-rosa-crowns
+title: "Exact Zero-Mathlib D-Flow Phase Duals, Correlated Spectral Escape, Fractional Additive Energy, Cholesky Flag-PSD, Korsky Harmonic Transfer, and Diagonal Mixed van der Waerden & Rainbow Chromatic Crowns"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+  github: "0thernes"
+license: "Apache-2.0 (code) / CC-BY-4.0 (manuscript)"
+lean_toolchain: "leanprover/lean4:v4.36.0"
+mathlib_dependency: false
+zero_sorry: true
+zero_native_decide: true
+zero_custom_axioms: true
+auto_implicit: false
+warning_as_error: true
+palomar:
+  challenge: "Challenge.lean"
+  solution: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_axioms: "VerifyAxioms.lean"
+honest_boundaries:
+  erdos_142_status: "OPEN ($10,000 Erdős prize remains open worldwide)"
+  peer_review_status: "Not peer reviewed (unrefereed independent preprint, AI-assisted)"
+  open_constants: ["C_4a", "C_4b", "C_4c", "Erdos #3", "Erdos #142", "Erdos #160"]

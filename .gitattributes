@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.toml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+*.sha256 text eol=lf
+*.pdf binary
+*.gz binary
+*.tsr binary

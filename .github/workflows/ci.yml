@@ -1,0 +1,56 @@
+name: Wave-9 Zero-Mathlib Lean 4.36.0 & Oracle Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build zero-Mathlib Wave9Crowns, Solution, & VerifyAxioms
+        run: lake build
+
+      - name: Kernel-check fresh via leanchecker --fresh (full transitive closure)
+        run: lake env leanchecker --fresh VerifyAxioms
+
+      - name: Audit axioms & README verbatim parity
+        run: python3 scripts/check_readme_axioms.py
+
+      - name: Verify zero sorry / admit / native_decide in proof modules
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          for p in list(pathlib.Path("Wave9Crowns").glob("*.lean")) + [pathlib.Path("Wave9Crowns.lean"), pathlib.Path("Solution.lean"), pathlib.Path("VerifyAxioms.lean")]:
+              txt = p.read_text(encoding="utf-8")
+              # Strip line and block comments before scanning
+              txt_nc = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+              txt_nc = re.sub(r"--.*", "", txt_nc)
+              for kw in ("sorry", "admit", "native_decide", "unsafe", "partial", "@[extern]", "@[implemented_by]"):
+                  if re.search(rf"\b{re.escape(kw)}\b" if kw[0].isalpha() else re.escape(kw), txt_nc):
+                      bad.append((str(p), kw))
+              if re.search(r"^\s*axiom\b", txt_nc, flags=re.M):
+                  bad.append((str(p), "axiom"))
+          if bad:
+              print("FORBIDDEN TOKEN FOUND:", bad, file=sys.stderr)
+              sys.exit(1)
+          print("OK: zero sorry/admit/native_decide/custom axiom across all proof modules.")
+          PY
+
+      - name: Run independent zero-float Python oracle + live Lean tamper test
+        run: python3 scripts/verify_wave9_crowns.py --tamper-test
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256

@@ -1,0 +1,478 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Breakable monospace identifier command allowing clean line breaks at underscores
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\DeclareRobustCommand{\code}[1]{\texttt{\footnotesize\nolinkurl{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\tolerance=2000
+\hbadness=10000
+\emergencystretch=4em
+
+\title[Zero-Mathlib $D$-Flow Duals, Spectral Escape, Flag-PSD, \& Rainbow Crowns]{%
+Exact Zero-Mathlib $D$-Flow Phase Duals, Correlated Spectral Escape,
+Fractional Additive Energy, Cholesky Flag-PSD, Korsky Harmonic Transfer,
+and Diagonal Mixed van der Waerden \& Rainbow Chromatic Crowns
+for the Erd\H{o}s \#142 Ecosystem}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 26, 2026}
+\subjclass[2020]{Primary 11B25, 05D10, 68V20; Secondary 05C55, 11B30, 15B48}
+\keywords{Erd\H{o}s Problem \#142, arithmetic progressions, $D$-flow,
+Bellman--Ford potential duality, Collatz--Wielandt spectral bounds,
+additive energy, flag algebras, harmonic triples, mixed van der Waerden numbers,
+Erd\H{o}s Problem \#160, Lean 4}
+
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+We construct and machine-verify a sovereign, zero-Mathlib Lean~4.36.0 formalization
+(\code{Wave9Crowns}; zero \code{sorry}, zero \code{admit}, zero \code{native\_decide},
+\code{autoImplicit = false}, \code{warningAsError = true}, verified via
+\code{leanchecker --fresh} and Palomar \code{Challenge.lean}/\code{Solution.lean})
+establishing five unified, previously unformalized theorem families across the
+Erd\H{o}s Problem~\#142 arithmetic-progression ecosystem.
+First, we formalize the sharp all-$k$ $D$-zero periodic-padding sandwich connecting
+$k$-AP-free density $r_k(N)/N$ to periodic $D$-flow optima $\beta_k(D)$, its factor-2
+dyadic equivalence to Erd\H{o}s Problem~\#3, and a pure-kernel Karp--Bellman--Ford
+potential duality engine certifying the exact phase diagram
+$\beta_3(1)=\beta_3(2)=2/3$, $\beta_3(3)=1/2$, the five-step Cantor plateau
+$\beta_3(4)=\dots=\beta_3(8)=4/9$ ($106$ states), its sharp break
+$\beta_3(9)=2/5$ ($9{,}526$ states), and the $k=4$ staircase
+$\beta_4(1)=3/4$, $\beta_4(2)=\beta_4(3)=2/3$ ($56$ states), $\beta_4(4)=3/5$ ($2{,}233$ states),
+yielding unconditional all-$N$ linear bounds $9r_3(N)\le 4N+16$, $5r_3(N)\le 2N+12$,
+and $5r_4(N)\le 3N+10$.
+Second, we prove a bilateral all-$n$ rational Collatz--Wielandt spectral transfer
+sandwich showing that a correlated $3$-state Tribonacci transfer operator
+($\lambda=20/11$, $\lambda^2=400/121>3$) strictly escapes every safe rectangular
+block code of length $B\in\{2,3,4\}$ ($|C|^2\le 3^B$), alongside a generalized
+all-$d$-power base-$B$ width-$w$ locality barrier ($\forall B\ge 2, d\ge 2, w\ge 1$)
+and a multiplicative geometric-grid scale-transfer theorem.
+Third, we formalize universal finite abelian group fractional additive energy
+log-convexity $E_{k+1}^2\le E_k E_{k+2}$, H\"older chaining $E_2^3\le (|A||B|)^2 E_4$,
+and asymmetric popular-sumset extraction.
+Fourth, we formalize an exact integer Cholesky ($Q=LDL^\top$, $D\ge 0$) flag-algebra
+PSD engine, the universal all-group (including non-abelian) Goodman--Schur identity
+$4\cdot\#\mathrm{MonoSchur}(G;A)=|G|^2+3(2|A|-|G|)^2\ge |G|^2$, and the
+harmonic-triple inversion and geometric-3-AP transfer theorems with exact extremals
+$r_{\mathrm{harm}}(6..25)$.
+Fifth, we prove a constructive zero-choice equivalence for mixed van der Waerden numbers
+$\mathrm{HasMixedVdW}(k,m,n)\iff(\forall A\ k\text{-AP-free},\ |A|+m\le n)$ certifying
+exact diagonal values $W(3)=7$ and $W(4)=12$, ordinary chromatic subadditivity and
+jump $\chi_3(8)=2<3=\chi_3(9)$, and the universal all-$(k,s,N)$ rainbow lower bound
+$(s-1)N\le c\cdot r_k(N)$ specializing to Erd\H{o}s Problem~\#160
+($2N\le h(N)\,r_4(N)$) with strict separation $\chi_4(13)=2<3\le h(13)$.
+All claims are independently cross-checked by an AST-audited zero-float Python oracle
+including live Lean~4.36.0 negative kernel tamper rejection.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Boundaries}
+\label{sec:intro}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum size
+of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression
+($k$-AP), strong enough to resolve Erd\H{o}s Problem~\#3 ($\sum_{n\in A} 1/n=\infty \Rightarrow A$
+contains arbitrarily long arithmetic progressions)~\cite{Behrend1946,Roth1953,Szemeredi1975,KelleyMeka2023,BloomErdosProblems}.
+Alongside the asymptotic theory, active optimization benchmarks~\cite{TaoOptProblems2026}
+track exact lower and upper density constants ($4a$, $4b$, $4c$) and structural duals,
+complementing our companion Wave-8 formalizations~\cite{DonahueWave8Apex2026}.
+
+\begin{remark}[Honest Open-Problem, Peer-Review, and AI-Assistance Disclosure]
+\label{rem:honest}
+This manuscript is an \textbf{unrefereed independent preprint} prepared with
+AI-assisted proof engineering and verification tooling under human direction by
+Alexander Stephen Donahue (ORCID \code{0009-0006-8168-9648}).
+\textbf{Erd\H{o}s Problem~\#142 (\$10{,}000), Erd\H{o}s Problem~\#3 (\$5{,}000),
+Erd\H{o}s Problem~\#160, and the exact asymptotic constants $C_{4a}, C_{4b}, C_{4c}$
+remain OPEN worldwide.}
+We strictly separate machine-checked Lean~4.36.0 theorems (zero \code{sorry}, zero
+\code{native\_decide}, audited in \code{VerifyAxioms.lean}) from finite computational
+observations (e.g.\ the Python-oracle finding $\beta_3(10)=4/11$ at $20{,}944$ states)
+and open asymptotic conjectures.
+\end{remark}
+
+\section{Pillar 1: All-\texorpdfstring{$k$ $D$}{k D}-Flow Sandwich and Pure-Kernel Bellman--Ford Phase Duals}
+\label{sec:dflow}
+
+For integers $k\ge 2$, $D\ge 0$, and $N\ge 1$, call $S:\N\to\mathrm{Bool}$
+\emph{$(k,D)$-good on $[0,N)$} if it contains no $k$-AP of step $1\le d\le D$, and
+\emph{$(k,D,L)$-periodic good} ($L\ge 1$) if $t\mapsto S(t\bmod L)$ avoids all
+$k$-APs of step $1\le d\le D$. Let
+\[
+\beta_k(D) := \sup\bigl\{\,|S|/L : S \text{ is } (k,D,L)\text{-periodic good}\,\bigr\}.
+\]
+
+\begin{theorem}[Sharp All-$k$ $D$-Zero Padding Sandwich \& Dyadic Erd\H{o}s \#3 Equivalence]
+\label{thm:dflow-sandwich}
+Let $k\ge 2$ and $N\ge 1$, and set $D_N:=\lfloor (N-1)/(k-1)\rfloor$.
+\begin{enumerate}
+\item (\code{dflow\_periodic\_lower\_sandwich}) If every $k$-AP-free subset of $[0,N)$
+has size at most $r_{\max}$, then every $(k,D_N,L)$-periodic good $S$ satisfies
+$N\cdot |S|\le L\cdot r_{\max}$.
+\item (\code{padded\_periodic\_good}, \code{dflow\_upper\_sandwich\_of\_periodic\_bound})
+Appending strictly $D$ trailing zeros (not $(k-1)D$ zeros) to any $k$-AP-free
+$A\subseteq[0,N)$ yields a $(k,D,N+D)$-periodic good word. Hence any periodic dual
+$q|S|\le pL$ at $D=D_N$ implies
+\[
+q\cdot |A| \;\le\; p\cdot \bigl(N + D_N\bigr) \;\le\; p\cdot\Bigl(1+\frac{1}{k-1}\Bigr)N.
+\]
+\item (\code{dflow\_dyadic\_sum\_equiv\_erdos3}) If rational dyadic sequences
+$b_j\le r_j\le 2b_j$ hold for all $j\ge 0$, then for every horizon $M\ge 0$,
+$\sum_{j<M} b_j \le \sum_{j<M} r_j \le 2\sum_{j<M} b_j$.
+\end{enumerate}
+\end{theorem}
+
+To certify exact values of $\beta_k(D)$ inside Lean's kernel without floating-point
+arithmetic or \code{native\_decide}, we formalize Karp's minimum-cycle-mean
+duality~\cite{Karp1978} as a balanced binary-tree potential certificate
+(\code{BFDualCert}) on the reachable state graph of window width $W=(k-1)D$.
+A certificate is valid (\code{BFDualCert.isValid}) if every reachable state $u$ has
+integer potential $\phi(u)\in\N$ satisfying $q\cdot w + \phi(v) \le \phi(u) + p$ along
+every admissible bit transition $u\xrightarrow{w\in\{0,1\}} v$.
+
+\begin{theorem}[Universal Zero-Choice Bellman--Ford Duality Engine]
+\label{thm:bf-engine}
+Let $c$ be any valid \code{BFDualCert} with $k\ge 2$. Then:
+\begin{enumerate}
+\item (\code{BFDualCert.finite\_word\_bound}, \code{rk\_linear\_upper\_bound})
+Every $(k,D)$-good (in particular, every $k$-AP-free) $A\subseteq[0,N)$ satisfies
+$q\cdot |A| \le p\cdot N + \phi(0)$.
+\item (\code{BFDualCert.periodic\_density\_bound}) Telescoping over $m=\phi(0)+1$
+periods eliminates $\phi(0)$ purely in $\N$, proving $q\cdot |S|\le p\cdot L$
+for \emph{every} period $L\ge 1$ and $(k,D,L)$-periodic good $S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Pure-Kernel Certified $D$-Flow Phase Staircase, $k=3,4$]
+\label{thm:dflow-phase}
+Using factored balanced-tree certificates checked purely by kernel reduction
+(\code{allPow2} + \code{decide}, zero \code{native\_decide}), we certify the exact
+phase diagram in Table~\ref{tab:dflow}, including the five-step Cantor plateau
+$\beta_3(4)=\dots=\beta_3(8)=4/9$, its sharp break $\beta_3(9)=2/5$, the $k=4$
+plateau $\beta_4(2)=\beta_4(3)=2/3$, its sharp drop $\beta_4(4)=3/5$, and the
+unconditional all-$N$ linear inequalities:
+\[
+9\,r_3(N) \le 4N + 16,\qquad
+5\,r_3(N) \le 2N + 12,\qquad
+5\,r_4(N) \le 3N + 10 \qquad (\forall N\ge 1).
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pure-kernel Lean~4.36.0 certified $D$-flow phase staircase (\code{DFlowExactSmall},
+\code{DFlowExactK4D4}, \code{DFlowExactD9}). All upper bounds verified with zero \code{native\_decide}.}
+\label{tab:dflow}
+\begin{tabular}{@{}ccrcccl@{}}
+\toprule
+$k$ & $D$ & $|V|$ & Exact $\beta_k(D)$ & $\phi(0)$ & $L$ & Periodic Witness / Note \\
+\midrule
+$3$ & $1$ & $4$ & $2/3$ & $2$ & $3$ & $\{0,1\}\bmod 3$ ($2$-step plateau) \\
+$3$ & $2$ & $13$ & $2/3$ & $2$ & $3$ & $\{0,1\}\bmod 3$ \\
+$3$ & $3$ & $40$ & $1/2$ & $3$ & $4$ & $\{0,1\}\bmod 4$ (sharp drop) \\
+$3$ & $4\text{--}8$ & $106$ & $4/9$ & $16$ & $9$ & $\{0,1,3,4\}\bmod 9$ ($5$-step Cantor plateau) \\
+$3$ & $9$ & $9{,}526$ & $2/5$ & $12$ & $10$ & $\{0,1,3,4\}\bmod 10$ (breaks plateau) \\
+$4$ & $1$ & $8$ & $3/4$ & $3$ & $4$ & $\{0,1,2\}\bmod 4$ \\
+$4$ & $2\text{--}3$ & $56$ & $2/3$ & $4$ & $12$ & $\{0,1,2,5,6,7,9,10\}\bmod 12$ ($2$-step plateau) \\
+$4$ & $4$ & $2{,}233$ & $3/5$ & $10$ & $5$ & $\{0,1,2\}\bmod 5$ (sharp drop) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Computational Extension at $k=3, D=10$]
+Our independent exact Python oracle additionally computes $|V|=20{,}944$ states at
+$k=3, D=10$ with exact dual $\beta_3(10)=4/11$ ($\phi(0)=32$, witness
+$\{0,1,3,4\}\bmod 11$); this $D=10$ entry is labeled computational rather than
+Lean-certified to preserve strict epistemic provenance.
+\end{remark}
+
+\FloatBarrier
+
+\section{Pillar 2: Bilateral Collatz--Wielandt Spectral Escape and Scope Gates}
+\label{sec:spectral}
+
+\begin{theorem}[Bilateral All-$n$ Collatz--Wielandt Spectral Sandwich]
+\label{thm:cw}
+In \code{collatz\_wielandt\_total\_mass\_sandwich}, let $L\in\Q_{\ge 0}^{m\times m}$ be a
+non-negative rational transfer matrix, and let $v,w\in\Q_{\ge 0}^m$ satisfy
+$\lambda v \le Lv$ and $Lw \le \mu w$ coordinatewise with $v_i\le v_{\max}$ and
+$w_{\min}\le w_i$. Then for every $n\ge 0$,
+\[
+\lambda^n \sum_{i=1}^m v_i \;\le\; v_{\max}\sum_{i=1}^m (L^n \mathbf{1})_i,
+\qquad
+w_{\min}\sum_{i=1}^m (L^n \mathbf{1})_i \;\le\; \mu^n \sum_{i=1}^m w_i.
+\]
+\end{theorem}
+
+\begin{theorem}[Non-Rectangular Correlated State-Machine Escape]
+\label{thm:escape}
+In \code{correlated\_tribonacci\_spectral\_sandwich} and
+\code{safe\_rectangular\_ceiling\_B2\_to\_4}, for the forbidden pattern \code{111}
+($3$-AP at $D=1$), the correlated $3$-state Tribonacci transfer matrix
+$L_{\mathrm{trib}}=\bigl(\begin{smallmatrix}1&1&0\\1&0&1\\1&0&0\end{smallmatrix}\bigr)$
+with test vectors $v=(11,9,6)$ and $w=(184,154,100)$ satisfies Theorem~\ref{thm:cw}
+with $\lambda=20/11$ and $\mu=37/20$. In particular,
+$\lambda^2 = 400/121 > 3$, strictly exceeding the exhaustive safe-rectangular
+block-code ceiling $|C|^2 \le 3^B$ verified for every block length $B\in\{2,3,4\}$
+and every safe boundary split $L_{\max}+T_{\max}\le 2$.
+\end{theorem}
+
+\begin{theorem}[Generalized All-$d$-Power Locality Barrier \& Geometric-Grid Transfer]
+\label{thm:scope-gates}
+\begin{enumerate}
+\item (\code{generalized\_all\_power\_locality\_barrier}) For \emph{all} integers
+$B\ge 2$, $w\ge 1$, $d\ge 2$, $j\ge 0$, and $0<h<B^w$, setting $q:=B^w+1$ gives
+$\gcd(B,q)=1$, $q\nmid B^j h$, yet $q\mid q$, $q\mid(q^d+q)$, and $(q^d+q)-q=q^d$.
+Thus local base-$B$ width-$w$ window avoidance alone cannot obstruct $d$-th power
+differences for any $d\ge 2$.
+\item (\code{geometric\_grid\_scale\_transfer}) If $q\ge 2$, $r:\N\to\N$ is
+nondecreasing, and $q^k\le r(q^k)\,G(k)$ for all $k\ge m_0$, then for every
+$N\ge q^{m_0}$ there exists $k\ge m_0$ with $q^k\le N<q^{k+1}$ and
+$N\le q\,r(N)\,G(k)$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 3: Fractional Additive Energy and Asymmetric Popular Sumsets}
+\label{sec:zhi}
+
+For any finite abelian group $G$ of order $N$ (\code{FinAbGroup N}) and subsets
+$A,B\subseteq G$, define the sumset multiplicity $r_{A+B}(s):=|\{(a,b)\in A\times B:a+b=s\}|$,
+higher energy $E_k(A,B):=\sum_{s\in G} r_{A+B}(s)^k$, support
+$\mathrm{supp}(A+B):=\{s:r_{A+B}(s)>0\}$, popular sumset
+$P_\tau(A,B):=\{s:r_{A+B}(s)\ge \tau\}$, and popular mass
+$M_\tau(A,B):=\sum_{s\in P_\tau(A,B)} r_{A+B}(s)$.
+
+\begin{theorem}[All-Order Energy Log-Convexity, H\"older Chain, and Popular-Sum Extraction]
+\label{thm:zhi}
+For every finite abelian group $G$, subsets $A,B\subseteq G$, $k\in\N$, and $\tau\in\N$:
+\begin{enumerate}
+\item (\code{energy1\_eq\_card\_mul}, \code{energy\_log\_convex\_all\_k})
+$E_1(A,B)=|A|\cdot|B|$ and $E_{k+1}(A,B)^2 \le E_k(A,B)\,E_{k+2}(A,B)$.
+\item (\code{fractional\_energy\_holder\_E2\_E4})
+$E_2(A,B)^3 \le (|A|\cdot|B|)^2\,E_4(A,B)$.
+\item (\code{asymmetric\_popular\_mass\_lower},
+\code{popular\_weighted\_collision\_energy\_bound},
+and \code{asymmetric\_popular\_sumset\_card\_lower})
+\[
+|A||B| \le M_\tau + \tau\,|A+B|, \quad
+M_\tau^2 \le |P_\tau|\,E_2(A,B), \quad
+|A||B| \le \tau\,|A+B| + |A|\,|P_\tau|.
+\]
+\item (\code{zhi\_asymmetric\_strict\_separation\_z11}) On $\Z/11\Z$ with
+$A=\{0,\dots,4\}$ and $B=\{0,\dots,6\}$, we have exact moments
+$(E_1,E_2,E_3,E_4)=(35,135,575,2583)$ with strict gap $E_2^2=18{,}225<20{,}125=E_1E_3$,
+$M_4=23$, and $|P_4|=5$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 4: Exact Cholesky Flag-PSD, Non-Abelian Goodman--Schur, and Korsky Harmonics}
+\label{sec:flag-korsky}
+
+Motivated by Razborov's flag-algebra SDP method~\cite{Razborov2007}, Goodman's
+monochromatic triangle identity~\cite{Goodman1959}, and Korsky's harmonic-triple
+problem~\cite{Korsky2026}, we prove:
+
+\begin{theorem}[Integer Cholesky PSD Engine \& Universal All-Group Goodman--Schur]
+\label{thm:flag}
+\begin{enumerate}
+\item (\code{cholesky\_sos\_identity}, \code{cholesky\_psd\_nonneg})
+For any integer factor matrix $L\in\Z^{m\times r}$, non-negative diagonal
+$D\in\Z_{\ge 0}^r$, and vector $v\in\Z^m$, letting $Q:=LDL^\top$,
+\[
+v^\top Q v \;=\; \sum_{k=1}^r D_k \Bigl(\sum_{i=1}^m v_i L_{ik}\Bigr)^2 \;\ge\; 0.
+\]
+Instantiating $L=\bigl(\begin{smallmatrix}1&1\\-1&1\\0&-2\end{smallmatrix}\bigr)$,
+$D=(3,1)$ certifies $2(a+b+c)^2\le 6(a^2+b^2+c^2)$ via
+\code{flag\_psd\_3color\_quadratic\_bound}.
+\item (\code{goodman\_schur\_all\_groups}) For \emph{every} finite group $G$ of order $N$
+(abelian or \emph{non-abelian}, concretely instantiated on $S_3$ in
+\code{nonvacuity\_S3\_nonabelian\_and\_goodman}) and every $2$-coloring $A\sqcup A^c=G$,
+cubic terms cancel identically:
+\[
+4\cdot\#\mathrm{MonoSchur}(G;A) \;=\; N^2 + 3(2|A|-N)^2 \;\ge\; N^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Harmonic-Triple Inversion, Geometric-3-AP Transfer, and Exact Table]
+\label{thm:korsky}
+Call $(a,b,c)$ with $0<a<b<c$ a \emph{harmonic triple} if $b(a+c)=2ac$.
+\begin{enumerate}
+\item (\code{inv\_maps\_3ap\_to\_harmonic}, \code{behrend\_to\_harmonic\_transfer})
+For positive divisors $a<b<c$ of $L>0$, $a+c=2b$ iff $(L/c, L/b, L/a)$ is a harmonic
+triple. Hence inverting any $3$-AP-free set of divisors of $L$ produces a
+harmonic-triple-free subset of $\{1,\dots,L\}$.
+\item (\code{geom3ap\_free\_from\_3ap\_free\_exponents}) For any base $b\ge 2$,
+if $E\subseteq\N$ is $3$-AP-free then $\{b^e:e\in E\}$ contains no geometric $3$-AP
+$b^i b^k=(b^j)^2$ ($i<j<k$).
+\item (\code{harm\_upper\_6\_to\_12}, \code{harm\_upper\_15},
+\code{harm\_upper\_18\_to\_25}, and \code{r\_harm\_exact\_table\_6\_to\_25})
+Pure-kernel hitting-set proofs and witnesses certify exact maximum sizes
+$r_{\mathrm{harm}}(6)=5$, $r_{\mathrm{harm}}(12)=11$, $r_{\mathrm{harm}}(15)=13$,
+$r_{\mathrm{harm}}(18)=15$, $r_{\mathrm{harm}}(20)=17$, $r_{\mathrm{harm}}(24)=21$,
+and $r_{\mathrm{harm}}(25)=22$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 5: Mixed van der Waerden Boundary and Universal Rainbow Lower Bounds}
+\label{sec:rosa}
+
+Define $\mathrm{HasMixedVdW}(k,m,n)$ to hold if every $2$-coloring of $[0,n)$ contains
+either a red $k$-AP or at least $m$ blue elements, and write $W(k):=w_2(k;k)$ for the
+diagonal threshold. Call a $c$-coloring of $[0,N)$ \emph{$(k,s)$-rainbow}
+(\code{IsRainbowColoring}) if every union of at most $s-1$ color classes is $k$-AP-free
+(for $s=3$, equivalent by \code{rainbow\_s3\_iff\_pair\_unions\_free} to every $k$-AP
+receiving at least $3$ distinct colors, which at $k=4$ is Erd\H{o}s Problem~\#160).
+
+\begin{theorem}[Mixed van der Waerden Equivalence and Exact $W(3),W(4)$]
+\label{thm:rosa}
+\begin{enumerate}
+\item (\code{rosa\_mixed\_vdw\_iff\_rk\_le}) For every $k\ge 2$ and all $m,n\in\N$,
+constructively (zero \code{Classical.choice}),
+\[
+\mathrm{HasMixedVdW}(k,m,n) \;\iff\; \bigl(\forall A\subseteq[0,n)\ k\text{-AP-free},\ |A|+m\le n\bigr).
+\]
+\item (\code{rosa\_diagonal\_W3\_exact}, \code{rosa\_diagonal\_W4\_exact})
+Exact branch-and-bound bitmask verification in Lean's kernel proves $W(3)=7$ and $W(4)=12$:
+\begin{align*}
+&\mathrm{HasMixedVdW}(3,3,7)\wedge\neg\mathrm{HasMixedVdW}(3,3,6), \\
+&\mathrm{HasMixedVdW}(4,4,12)\wedge\neg\mathrm{HasMixedVdW}(4,4,11).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Chromatic Inverse, Rainbow Bound, and Erd\H{o}s \#160 Separation]
+\label{thm:rainbow}
+\begin{enumerate}
+\item (\code{chromatic\_pigeonhole\_lower}, \code{chromatic\_subadditive},
+and \code{chromatic\_3ap\_exact\_jump\_8\_to\_9}) Any $k$-AP-free $c$-coloring of $[0,N)$
+satisfies $N\le c\cdot r_k(N)$; $\chi_k$ is subadditive ($\forall k\ge 1$); and
+$\chi_3(8)=2<3=\chi_3(9)$.
+\item (\code{rainbow\_all\_ks\_pigeonhole\_lower}, \code{erdos160\_rainbow\_double\_lower})
+By constructive subset-averaging (\code{exists\_subset\_ge\_avg}), every
+$(k,s)$-rainbow $c$-coloring of $[0,N)$ with $c\ge s-1$ satisfies
+\[
+(s-1)\,N \;\le\; c\cdot r_k(N).
+\]
+In particular, actual Erd\H{o}s Problem~\#160 ($k=4, s=3$) obeys
+$2N \le h(N)\,r_4(N)$ for all $N\ge 1$.
+\item (\code{rainbow\_strict\_separation\_N13}) At $N=13$, the explicit $2$-coloring
+\[
+\{0,1,2,6,9\} \;\sqcup\; \{3,4,5,7,8,10,11,12\}
+\]
+gives $\chi_4(13)=2$, whereas $r_4(13)\le 9$ forces $26\le 9c\Rightarrow c\ge 3$,
+proving the strict separation $\chi_4(13)=2<3\le h(13)$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Lean 4 Verification Architecture and Independent Falsifiability}
+\label{sec:verify}
+
+The entire repository builds standalone under \code{leanprover/lean4:v4.36.0} with
+zero Mathlib dependency, \code{autoImplicit = false}, and \code{warningAsError = true},
+distributed across ten modular libraries under \code{Wave9Crowns/}, a Palomar
+\code{Challenge.lean}/\code{Solution.lean} pair covering all $12$ headline targets,
+seven formal non-vacuity and adversarial negative-control theorems in
+\code{NonVacuityAndControls.lean}, and \code{VerifyAxioms.lean} confirming
+every exported theorem lies strictly within \code{[propext, Classical.choice, Quot.sound]}
+(with zero \code{sorryAx}, zero \code{Lean.ofReduceBool}, zero \code{Lean.trustCompiler},
+and zero custom axioms).
+An independent AST-audited zero-float Python oracle
+(\code{scripts/verify\_wave9\_crowns.py --tamper-test})
+recomputes all five pillars in exact arbitrary-precision arithmetic and executes a live
+Lean~4.36.0 negative kernel rejection test verifying that a tampered false theorem is
+rejected with non-zero exit code.
+
+\begin{thebibliography}{11}
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc. Natl. Acad. Sci. USA \textbf{32} (1946), no.~12, 331--332.
+\url{https://doi.org/10.1073/pnas.32.12.331}
+
+\bibitem{BloomErdosProblems}
+T.~Bloom, \emph{Erd\H{o}s Problems (Problems \#3, \#142, \#160)}, 2026.
+\url{https://www.erdosproblems.com/142}
+
+\bibitem{DonahueWave8Apex2026}
+A.~S. Donahue, \emph{0thernes Research Archive (Wave-8 Apex 0TH-2026-107 / 0TH-2026-108)}, 2026.
+\url{https://github.com/0thernes/0thernes-research-archive}
+
+\bibitem{Goodman1959}
+A.~W. Goodman, \emph{On sets of acquaintances and strangers at any party},
+Amer. Math. Monthly \textbf{66} (1959), no.~9, 778--783.
+\url{https://doi.org/10.1080/00029890.1959.11989408}
+
+\bibitem{Karp1978}
+R.~M. Karp, \emph{A characterization of the minimum cycle mean in a digraph},
+Discrete Math. \textbf{23} (1978), no.~3, 309--311.
+\url{https://doi.org/10.1016/0012-365X(78)90011-0}
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions},
+2023 IEEE 64th Annual Symposium on Foundations of Computer Science (FOCS), pp.~933--973, 2023.
+\url{https://arxiv.org/abs/2302.05537}
+
+\bibitem{Korsky2026}
+S.~Korsky, \emph{Harmonic triples in subsets of integers},
+arXiv preprint, 2026. \url{https://arxiv.org/abs/2607.05823}
+
+\bibitem{Razborov2007}
+A.~A. Razborov, \emph{Flag algebras},
+J. Symbolic Logic \textbf{72} (2007), no.~4, 1239--1282.
+\url{https://doi.org/10.2178/jsl/1203350785}
+
+\bibitem{Roth1953}
+K.~F. Roth, \emph{On certain sets of integers},
+J. London Math. Soc. \textbf{s1-28} (1953), no.~1, 104--109.
+\url{https://doi.org/10.1112/jlms/s1-28.1.104}
+
+\bibitem{Szemeredi1975}
+E.~Szemer{\'e}di, \emph{On sets of integers containing no $k$ elements in arithmetic progression},
+Acta Arith. \textbf{27} (1975), 199--245.
+\url{https://doi.org/10.4064/aa-27-1-199-245}
+
+\bibitem{TaoOptProblems2026}
+T.~Tao and contributors, \emph{Optimization Problems Leaderboard (\code{teorth/optimizationproblems}, constants 4a, 4b, 4c)}, 2026.
+\url{https://github.com/teorth/optimizationproblems}
+\end{thebibliography}
+
+\end{document}

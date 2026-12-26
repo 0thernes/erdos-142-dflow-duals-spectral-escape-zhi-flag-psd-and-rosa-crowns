@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, Bellman-Ford potential dual certificates, or manuscript, please cite it as below."
+type: software
+title: "Exact Zero-Mathlib D-Flow Phase Duals, Correlated Spectral Escape, Fractional Additive Energy, Cholesky Flag-PSD, Korsky Harmonic Transfer, and Diagonal Mixed van der Waerden & Rainbow Chromatic Crowns for the Erdos #142 Ecosystem"
+version: 1.0.0
+date-released: 2026-12-26
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-dflow-duals-spectral-escape-zhi-flag-psd-and-rosa-crowns"
+url: "https://0thernes.art"
+license: Apache-2.0
+keywords:
+  - "Erdos Problem 142"
+  - "arithmetic progressions"
+  - "D-flow"
+  - "Bellman-Ford potential duality"
+  - "Collatz-Wielandt spectral radius"
+  - "additive energy"
+  - "flag algebras"
+  - "Cholesky PSD"
+  - "harmonic triples"
+  - "mixed van der Waerden numbers"
+  - "Erdos Problem 160"
+  - "Lean 4"
